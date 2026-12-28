@@ -1,0 +1,11 @@
+{
+  "name": "carte-animaster",
+  "private": true,
+  "dependencies": {
+    "@fontsource/barlow-condensed": "6.0.1",
+    "@fontsource/dela-gothic-one": "6.0.0",
+    "@fontsource/mrs-saint-delafield": "6.0.0",
+    "@fontsource/permanent-marker": "6.0.0",
+    "@fontsource/rock-salt": "6.0.0"
+  }
+}

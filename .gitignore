@@ -1,0 +1,20 @@
+# Paquets, modèles et fichiers générés
+node_modules/
+package-lock.json
+__pycache__/
+*.pt
+*.gguf
+*.onnx
+*.safetensors
+sources/k4/
+sources/esr/
+sources/models/
+
+# Photos et images de référence personnelles : ne pas publier
+sources/refs/
+sources/me.png
+sources/face.png
+sources/sty*.png
+
+# Secrets
+.env*

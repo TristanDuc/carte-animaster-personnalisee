@@ -1,0 +1,58 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Carte Animaster</title>
+<link rel="stylesheet" href="node_modules/@fontsource/dela-gothic-one/400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/barlow-condensed/500.css"><link rel="stylesheet" href="node_modules/@fontsource/barlow-condensed/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/mrs-saint-delafield/400.css">
+<style>
+:root{--ink:#170d24;--violet:#4b2a86;--cream:#fff0d2;--sun:#ffc24a;--fire:#ff6a24;--lilac:#b79cff}
+*{box-sizing:border-box;margin:0}body{background:transparent}
+.card{position:relative;width:750px;height:1048px;border-radius:36px;overflow:hidden;background:var(--ink);font-family:'Barlow Condensed';color:var(--cream)}
+.card>*{position:absolute}
+svg.full{inset:0;width:750px;height:1048px}
+.kana{left:46px;top:122px;writing-mode:vertical-rl;font:78px/1 'Dela Gothic One';color:var(--cream);-webkit-text-stroke:12px var(--ink);paint-order:stroke fill;letter-spacing:2px}
+.bust{width:912px;left:-42px;top:58px;filter:drop-shadow(0 0 0 #000)}
+.frame{inset:18px;border:5px solid var(--cream);border-radius:22px}
+.panel{left:0;right:0;bottom:0;height:392px}
+.title{left:46px;right:46px;top:676px;font:79px/1 'Dela Gothic One';color:var(--sun);white-space:nowrap}
+.role{left:50px;top:768px;font-size:29px;font-weight:700;color:var(--lilac)}
+.ab{left:50px;right:50px;display:grid;grid-template-columns:1fr auto;column-gap:18px}
+.ab b{font-size:33px;line-height:1.05;font-weight:700}.ab i{font:32px/1 'Dela Gothic One';color:var(--fire)}
+.ab p{grid-column:1/3;font-size:26px;line-height:1.12;font-weight:500;color:#e6d8ee}
+.stats{left:50px;right:50px;top:962px;display:flex;justify-content:space-between;font-size:26px;font-weight:500;line-height:1}
+.stats b{font-weight:700;color:var(--sun);margin-left:7px;font-size:30px}
+.emb{width:132px;right:40px;top:40px}
+.sig{display:none}
+.signed .sig{display:block;left:196px;top:492px;width:560px;height:220px;overflow:visible}
+.foil{display:none}.signed .foil{display:block;inset:0;mix-blend-mode:color-dodge;opacity:.72;
+ background:repeating-linear-gradient(118deg,#8a1f6a 0,#9a6a14 45px,#1f8a52 90px,#1a6cb0 135px,#6a2ac0 180px,#8a1f6a 225px)}
+.signed .frame{border:9px solid transparent;border-radius:24px;background:linear-gradient(125deg,#8a5a12,#ffe9a3 18%,#c88a24 34%,#fff6d0 50%,#b4761a 66%,#ffdf88 82%,#8a5a12) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.num{display:none}.signed .num{display:block;right:50px;top:770px;font-size:27px;font-weight:700;color:var(--sun)}
+.num u{display:inline-block;width:62px;border-bottom:3px solid var(--sun);text-decoration:none;margin:0 6px}
+.back .q{left:70px;right:70px;top:742px;text-align:center;font:37px/1.3 'Dela Gothic One'}
+.back .bt{left:0;right:0;top:96px;text-align:center;font:76px/1 'Dela Gothic One';color:var(--sun)}
+.back .bs{left:0;right:0;top:940px;text-align:center;font-size:30px;font-weight:700;color:var(--lilac)}
+</style><body><script>
+let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647,r=(a,b)=>a+(b-a)*R();
+function rays(cx,cy,r0,n,col,jit){let d='';for(let i=0;i<n;i++){const a=i/n*6.2832+r(-.02,.02),w=r(.004,.02),q=r0+r(0,jit);d+=`M${cx+q*Math.cos(a)} ${cy+q*Math.sin(a)}L${cx+1300*Math.cos(a-w)} ${cy+1300*Math.sin(a-w)}L${cx+1300*Math.cos(a+w)} ${cy+1300*Math.sin(a+w)}Z`}return `<path d="${d}" fill="${col}"/>`}
+const tong=(w,h,k)=>`M${-w} 0C${-w*1.9} ${-h*.3} ${-w*.2-k*.9} ${-h*.42} ${-k*.35} ${-h*.68}C${-k*.1} ${-h*.82} ${k*.5} ${-h*.9} ${k*1.3} ${-h}C${k*.9} ${-h*.8} ${k*.6+w*.5} ${-h*.7} ${w*.75} ${-h*.5}C${w*1.05} ${-h*.33} ${w*1.5} ${-h*.22} ${w} 0C${w*.6} ${w*.7} ${-w*.6} ${w*.7} ${-w} 0Z`;
+function flame(x,y,w,h,k){return `<g transform="translate(${x} ${y})" stroke-linejoin="round"><path d="${tong(w,h,k)}" fill="#ff6a24" stroke="#170d24" stroke-width="6"/><path d="${tong(w*.66,h*.68,k*.6)}" fill="#ffa531"/><path d="${tong(w*.34,h*.4,k*.3)}" fill="#fff0b8"/></g>`}
+const fl=a=>a.map(f=>flame(...f)).join('');
+function dots(y0,y1,col){let o='';for(let j=0,y=y0;y<y1;y+=13,j++)for(let x=(j%2)*6.5;x<760;x+=13){const q=5.6*(y-y0)/(y1-y0);o+=`<circle cx="${x}" cy="${y}" r="${q.toFixed(2)}"/>`}return `<g fill="${col}">${o}</g>`}
+const embers=n=>Array.from({length:n},()=>{let x,y;do{x=r(20,730);y=r(60,640)}while(Math.hypot(x-380,y-330)<312);const q=r(2,6);return `<path transform="translate(${x} ${y}) rotate(${r(-30,30)})" d="M0 ${-q*2}L${q} 0L0 ${q*1.6}L${-q} 0Z" fill="${R()>.5?'#ffc24a':'#fff0d2'}"/>`}).join('');
+const emblem=`<g stroke="#170d24" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M100 8C112 44 152 58 164 98C170 84 169 74 164 62C190 88 196 116 188 142C178 178 144 196 104 196C60 196 22 172 16 134C12 104 26 82 42 62C42 78 46 88 54 94C52 58 84 44 100 8Z" fill="#ff6a24"/><path d="M103 66C112 92 146 104 150 138C152 166 130 182 104 182C76 182 54 166 56 138C58 108 92 98 103 66Z" fill="#ffc24a" stroke="none"/><path d="M76 122q8-12 16 0M116 122q8-12 16 0" fill="none"/><path d="M70 140Q104 152 138 140C134 168 120 174 104 174C88 174 74 168 70 140Z" fill="#fff0d2"/></g>`;
+const defs=`<defs><linearGradient id="sky" x2="0" y2="1"><stop offset="0" stop-color="#24124a"/><stop offset=".32" stop-color="#5b2f9e"/><stop offset=".56" stop-color="#e2553a"/><stop offset=".68" stop-color="#ff9a34"/></linearGradient></defs>`;
+function front(c){s=7;return `<div class="card ${c}" id="${c}">
+<svg class="full">${defs}<rect width="750" height="1048" fill="url(#sky)"/>${rays(380,330,300,90,'#170d2466',120)}<circle cx="380" cy="330" r="296" fill="#170d24"/><circle cx="380" cy="330" r="288" fill="#ffc24a"/><circle cx="392" cy="318" r="250" fill="#ffdc84"/>${dots(400,680,'#ff6a2466')}
+${fl([[50,690,60,330,40],[-4,700,60,250,20],[125,700,55,230,-26],[715,690,62,360,-44],[640,700,56,240,26],[770,700,56,250,-20]])}${embers(46)}</svg><div class="foil"></div>
+<div class="kana">アニマスター</div><div class="frame"></div><img class="bust" src="bust.png">
+<svg class="full"><path d="M0 664L750 632V1048H0Z" fill="#ff6a24"/><path d="M0 676L750 644V1048H0Z" fill="#170d24"/></svg>
+<div class="frame" style="clip-path:polygon(0 657px,100% 627px,100% 100%,0 100%)"></div>
+<svg class="emb" viewBox="0 0 200 204">${emblem}</svg>
+<div class="title">ANIMASTER</div><div class="role">Animateur, streamer, nakama</div>
+<div class="num">N°<u></u>/<u></u></div>
+<div class="ab" style="top:812px"><b>Créateur de sourire</b><i>+2</i><p>Dès son arrivée, toute l’équipe gagne en bonne humeur.</p></div>
+<div class="ab" style="top:884px"><b>Live sans fin</b><i>100K</i><p>Enchaîne débat, défi et tournoi sans reprendre son souffle.</p></div>
+<div class="stats"><span>Partage<b>99</b></span><span>Humour<b>95</b></span><span>Créativité<b>92</b></span><span>Sommeil<b>08</b></span></div>
+<svg class="sig" viewBox="0 0 560 220"><g transform="rotate(-7 280 110)"><text x="20" y="150" font-family="Mrs Saint Delafield" font-size="142" fill="#24124a" stroke="#fff0d2" stroke-width="9" paint-order="stroke" stroke-linejoin="round">Animaster</text></g></svg></div>`}
+function back(){s=11;return `<div class="card back" id="back"><svg class="full"><rect width="750" height="1048" fill="#24124a"/>${rays(375,450,230,80,'#4b2a86',90)}<circle cx="375" cy="450" r="236" fill="#170d24"/><circle cx="375" cy="450" r="222" fill="#5b2f9e"/><g transform="translate(205 262) scale(1.7)">${emblem}</g></svg><div class="frame"></div><div class="bt">ANIMASTER</div><div class="q">Rêver. Travailler. Kiffer.<br>Et recommencer demain.</div><div class="bs">Respect, bienveillance, esprit d’équipe</div></div>`}
+document.body.innerHTML=front('standard')+front('signed')+back();
+</script></body></html>
